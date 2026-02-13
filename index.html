@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>💌 Be My Valentine?</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #0d0010;
+  color: white;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+/* ── FLOATING HEARTS BG ── */
+.hearts-bg {
+  position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+}
+.hb {
+  position: absolute;
+  font-size: 20px;
+  animation: floatUp linear infinite;
+  opacity: 0;
+}
+@keyframes floatUp {
+  0%   { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+  10%  { opacity: 0.35; }
+  90%  { opacity: 0.2; }
+  100% { transform: translateY(-120px) rotate(360deg); opacity: 0; }
+}
+
+/* ── SECTIONS ── */
+section {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 28px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── SECTION 1: HERO ── */
+#s1 {
+  background: radial-gradient(ellipse at 50% 40%, #2a003f 0%, #0d0010 70%);
+  text-align: center;
+}
+
+.hero-emoji {
+  font-size: 90px;
+  display: block;
+  animation: heartBeat 0.9s ease-in-out infinite alternate;
+  margin-bottom: 24px;
+  filter: drop-shadow(0 0 30px rgba(255,80,120,0.8));
+}
+@keyframes heartBeat {
+  from { transform: scale(1); filter: drop-shadow(0 0 20px rgba(255,80,120,0.6)); }
+  to   { transform: scale(1.18); filter: drop-shadow(0 0 50px rgba(255,80,120,1)); }
+}
+
+.hero-title {
+  font-size: 38px;
+  font-weight: 800;
+  line-height: 1.15;
+  background: linear-gradient(135deg, #ff6b9d, #ff3868, #ff9ec4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 14px;
+}
+
+.hero-sub {
+  font-size: 15px;
+  font-weight: 300;
+  color: rgba(255,255,255,0.55);
+  margin-bottom: 36px;
+  letter-spacing: 0.5px;
+}
+
+.scroll-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  animation: bounce 1.5s ease-in-out infinite;
+  color: rgba(255,255,255,0.35);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+@keyframes bounce {
+  0%,100% { transform: translateY(0); }
+  50%      { transform: translateY(8px); }
+}
+.scroll-arrow {
+  font-size: 22px;
+}
+
+/* ── SECTION 2: REASONS ── */
+#s2 {
+  background: linear-gradient(180deg, #0d0010 0%, #1a0028 100%);
+  gap: 20px;
+}
+
+.section-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #ff6b9d;
+  margin-bottom: 6px;
+}
+
+.section-title {
+  font-size: 26px;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.3;
+  margin-bottom: 28px;
+}
+
+.cards-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+}
+
+.reason-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 20px;
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  opacity: 0;
+  transform: translateX(-40px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.reason-card.show {
+  opacity: 1;
+  transform: translateX(0);
+}
+.reason-card:nth-child(even) {
+  transform: translateX(40px);
+}
+.reason-card:nth-child(even).show {
+  transform: translateX(0);
+}
+
+.reason-icon {
+  font-size: 32px;
+  flex-shrink: 0;
+}
+.reason-text {
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.85);
+  line-height: 1.4;
+}
+
+/* ── SECTION 3: MESSAGE ── */
+#s3 {
+  background: linear-gradient(180deg, #1a0028 0%, #200030 100%);
+  text-align: center;
+  gap: 24px;
+}
+
+.quote-box {
+  background: linear-gradient(135deg, rgba(255,107,157,0.12), rgba(255,56,104,0.06));
+  border: 1px solid rgba(255,107,157,0.25);
+  border-radius: 24px;
+  padding: 28px 24px;
+  position: relative;
+}
+.quote-box::before {
+  content: '"';
+  position: absolute;
+  top: -20px; left: 16px;
+  font-size: 80px;
+  color: rgba(255,107,157,0.2);
+  font-family: Georgia, serif;
+  line-height: 1;
+}
+.quote-text {
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.8;
+  color: rgba(255,255,255,0.9);
+}
+.quote-text strong { color: #ff6b9d; font-weight: 700; }
+
+.emoji-row {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  font-size: 30px;
+}
+.emoji-row span {
+  animation: popIn 0.4s ease backwards;
+}
+.emoji-row span:nth-child(1) { animation-delay: 0.1s; }
+.emoji-row span:nth-child(2) { animation-delay: 0.2s; }
+.emoji-row span:nth-child(3) { animation-delay: 0.3s; }
+.emoji-row span:nth-child(4) { animation-delay: 0.4s; }
+.emoji-row span:nth-child(5) { animation-delay: 0.5s; }
+@keyframes popIn {
+  0%   { transform: scale(0) rotate(-20deg); opacity: 0; }
+  80%  { transform: scale(1.2) rotate(5deg); }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+/* ── SECTION 4: THE QUESTION ── */
+#s4 {
+  background: linear-gradient(180deg, #200030 0%, #30003a 50%, #200028 100%);
+  text-align: center;
+  gap: 0;
+  padding-bottom: 80px;
+}
+
+.the-question {
+  font-size: 32px;
+  font-weight: 800;
+  margin-bottom: 10px;
+  line-height: 1.2;
+}
+.the-question span {
+  background: linear-gradient(135deg, #ff6b9d, #ff3868);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.question-sub {
+  font-size: 14px;
+  font-weight: 300;
+  color: rgba(255,255,255,0.45);
+  margin-bottom: 48px;
+}
+
+.big-heart-q {
+  font-size: 70px;
+  display: block;
+  margin-bottom: 40px;
+  animation: heartBeat 0.9s ease-in-out infinite alternate;
+  filter: drop-shadow(0 0 30px rgba(255,80,120,0.8));
+}
+
+/* YES BUTTON */
+.btn-yes {
+  display: block;
+  width: 100%;
+  padding: 20px;
+  background: linear-gradient(135deg, #ff3868, #ff6b9d, #ff3868);
+  background-size: 200% auto;
+  color: white;
+  font-family: 'Poppins', sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  border: none;
+  border-radius: 100px;
+  cursor: pointer;
+  box-shadow: 0 10px 40px rgba(255,56,104,0.6);
+  animation: yesGlow 1.5s ease-in-out infinite alternate, bgMove 3s linear infinite;
+  transition: transform 0.1s, width 0.4s ease, font-size 0.4s ease, padding 0.4s ease;
+  letter-spacing: 0.5px;
+  margin-bottom: 20px;
+}
+@keyframes yesGlow {
+  from { box-shadow: 0 10px 35px rgba(255,56,104,0.55); }
+  to   { box-shadow: 0 10px 60px rgba(255,56,104,0.95); }
+}
+@keyframes bgMove {
+  0%   { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+.btn-yes:active { transform: scale(0.96); }
+
+/* NO BUTTON */
+.btn-no {
+  display: inline-block;
+  padding: 10px 22px;
+  background: transparent;
+  color: rgba(255,255,255,0.25);
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 100px;
+  cursor: pointer;
+  transition: font-size 0.3s, padding 0.3s, opacity 0.3s;
+  letter-spacing: 0.5px;
+}
+
+.btn-area {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+/* ── YES SCREEN ── */
+#yes-screen {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 40%, #3a0050 0%, #0d0010 100%);
+  z-index: 100;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 28px;
+  animation: fadeIn 0.5s ease;
+}
+#yes-screen.show { display: flex; }
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+#yes-screen .confetti-emoji {
+  font-size: 70px;
+  display: block;
+  margin-bottom: 12px;
+  animation: spinPop 0.6s ease backwards;
+}
+@keyframes spinPop {
+  0%   { transform: scale(0) rotate(-180deg); }
+  70%  { transform: scale(1.2) rotate(10deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+.yes-title {
+  font-size: 40px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #ff6b9d, #ffb3cc, #ff3868);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 10px;
+  line-height: 1.2;
+}
+
+.yes-sub {
+  font-size: 16px;
+  font-weight: 400;
+  color: rgba(255,255,255,0.65);
+  line-height: 1.7;
+  margin-bottom: 32px;
+}
+.yes-sub strong { color: #ff6b9d; }
+
+.yes-hearts {
+  display: flex;
+  gap: 8px;
+  font-size: 36px;
+  justify-content: center;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+}
+.yes-hearts span {
+  animation: heartBeat 0.8s ease-in-out infinite alternate;
+}
+.yes-hearts span:nth-child(2) { animation-delay: 0.15s; }
+.yes-hearts span:nth-child(3) { animation-delay: 0.3s; }
+.yes-hearts span:nth-child(4) { animation-delay: 0.45s; }
+.yes-hearts span:nth-child(5) { animation-delay: 0.6s; }
+
+.yes-date-box {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,107,157,0.3);
+  border-radius: 20px;
+  padding: 20px 28px;
+  width: 100%;
+  max-width: 300px;
+}
+.yes-date-box .date-label {
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #ff6b9d;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.yes-date-box .date-val {
+  font-size: 20px;
+  font-weight: 700;
+  color: white;
+}
+.yes-date-box .date-note {
+  font-size: 13px;
+  font-weight: 300;
+  color: rgba(255,255,255,0.5);
+  margin-top: 4px;
+}
+
+/* falling hearts overlay */
+.fall-heart {
+  position: fixed;
+  top: -60px;
+  font-size: 24px;
+  pointer-events: none;
+  z-index: 101;
+  animation: fallDown linear forwards;
+}
+@keyframes fallDown {
+  0%   { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+}
+
+/* ── DIVIDER ── */
+.wave-divider {
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255,107,157,0.4), transparent);
+  margin: 8px 0;
+}
+
+/* ── SCROLL REVEAL ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* no emote display */
+.no-emote {
+  font-size: 40px;
+  text-align: center;
+  min-height: 50px;
+  transition: all 0.3s;
+  margin-top: -8px;
+}
+</style>
+</head>
+<body>
+
+<!-- FLOATING HEARTS BG -->
+<div class="hearts-bg" id="heartsBg"></div>
+
+<!-- YES SCREEN (OVERLAY) -->
+<div id="yes-screen">
+  <span class="confetti-emoji">🎉</span>
+  <div class="yes-title">She said YES!! 🥹</div>
+  <p class="yes-sub">You just made me the<br><strong>happiest person alive.</strong><br>I promise to make every day worth it. 🌹</p>
+  <div class="yes-hearts">
+    <span>❤️</span><span>💖</span><span>💕</span><span>💗</span><span>💝</span>
+  </div>
+  <div class="yes-date-box">
+    <div class="date-label">Our Day 💌</div>
+    <div class="date-val">February 14th</div>
+    <div class="date-note">the day you said yes 🥰</div>
+  </div>
+</div>
+
+<!-- ═══ SECTION 1 – HERO ═══ -->
+<section id="s1">
+  <span class="hero-emoji">💘</span>
+  <h1 class="hero-title">Hey, you. 👀<br>I need to ask you something…</h1>
+  <p class="hero-sub">scroll down to find out what 🥺</p>
+  <div class="scroll-cta">
+    <span>scroll</span>
+    <span class="scroll-arrow">↓</span>
+  </div>
+</section>
+
+<!-- ═══ SECTION 2 – REASONS ═══ -->
+<section id="s2">
+  <p class="section-label reveal">why you tho? 💭</p>
+  <h2 class="section-title reveal">Here's why I like you<br>so much 🫶</h2>
+  <div class="cards-grid">
+    <div class="reason-card">
+      <span class="reason-icon">😂</span>
+      <span class="reason-text">Your laugh is literally my favorite sound in the world</span>
+    </div>
+    <div class="reason-card">
+      <span class="reason-icon">✨</span>
+      <span class="reason-text">You make everything more fun just by being there</span>
+    </div>
+    <div class="reason-card">
+      <span class="reason-icon">🧠</span>
+      <span class="reason-text">You're so smart it kinda drives me crazy (in the best way)</span>
+    </div>
+    <div class="reason-card">
+      <span class="reason-icon">🫂</span>
+      <span class="reason-text">You genuinely care about people and it shows</span>
+    </div>
+    <div class="reason-card">
+      <span class="reason-icon">🌙</span>
+      <span class="reason-text">Late night convos with you are the best part of my day</span>
+    </div>
+    <div class="reason-card">
+      <span class="reason-icon">🌸</span>
+      <span class="reason-text">You're beautiful and you don't even realize it</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SECTION 3 – MESSAGE ═══ -->
+<section id="s3">
+  <p class="section-label reveal">okay okay 🫣</p>
+  <h2 class="section-title reveal">Here's how I really feel 💬</h2>
+  <div class="quote-box reveal">
+    <p class="quote-text">
+      I don't know how to say this without being cringe but honestly…<br><br>
+      you've been on my mind <strong>way too much</strong> lately.<br><br>
+      Like genuinely, I think you're <strong>one of a kind</strong> and I'd really love for us to spend Valentine's Day together. 🥺<br><br>
+      So I had to shoot my shot. 💘
+    </p>
+  </div>
+  <div class="emoji-row">
+    <span>🥺</span><span>💌</span><span>🌹</span><span>💕</span><span>🫶</span>
+  </div>
+</section>
+
+<!-- ═══ SECTION 4 – THE QUESTION ═══ -->
+<section id="s4">
+  <p class="section-label reveal">the big moment 🥁</p>
+  <span class="big-heart-q reveal">💝</span>
+  <h2 class="the-question reveal">Will you be<br><span>my Valentine?</span></h2>
+  <p class="question-sub reveal">no pressure… (there's a little pressure 😅)</p>
+
+  <div class="wave-divider reveal"></div>
+
+  <div class="btn-area reveal" style="margin-top: 32px;">
+
+    <!-- NO EMOTE DISPLAY -->
+    <div class="no-emote" id="noEmote"></div>
+
+    <!-- YES BUTTON (grows bigger each time No is clicked) -->
+    <button class="btn-yes" id="yesBtn" onclick="sayYes()">
+      💖 Yes!! 💖
+    </button>
+
+    <!-- NO BUTTON (gets smaller each time) -->
+    <button class="btn-no" id="noBtn" onclick="clickNo()">
+      no…
+    </button>
+
+  </div>
+</section>
+
+<script>
+// ── FLOATING HEARTS BACKGROUND ──
+const bg = document.getElementById('heartsBg');
+const hList = ['❤️','💕','💖','💗','💘','💝','🌸','✨'];
+for (let i = 0; i < 25; i++) {
+  const d = document.createElement('div');
+  d.className = 'hb';
+  d.textContent = hList[Math.floor(Math.random() * hList.length)];
+  d.style.left = Math.random() * 100 + 'vw';
+  d.style.fontSize = (12 + Math.random() * 18) + 'px';
+  d.style.animationDuration = (6 + Math.random() * 10) + 's';
+  d.style.animationDelay = Math.random() * 8 + 's';
+  bg.appendChild(d);
+}
+
+// ── SCROLL REVEAL ──
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('show');
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+document.querySelectorAll('.reason-card').forEach(el => observer.observe(el));
+
+// ── NO BUTTON LOGIC ──
+const noEmotes = [
+  { emote: '😢', text: 'no…' },
+  { emote: '😭', text: 'no?' },
+  { emote: '🥺', text: 'no…?' },
+  { emote: '😩', text: 'noo...' },
+  { emote: '💀', text: 'n' },
+  { emote: '👻', text: '·' },
+];
+
+let noCount = 0;
+const yesBtn = document.getElementById('yesBtn');
+const noBtn = document.getElementById('noBtn');
+const noEmote = document.getElementById('noEmote');
+
+// initial yes button size
+let yesSize = 22;
+let yesPad = 20;
+
+function clickNo() {
+  if (noCount >= noEmotes.length) return;
+
+  const current = noEmotes[noCount];
+  noEmote.textContent = current.emote;
+  noEmote.style.animation = 'none';
+  void noEmote.offsetWidth;
+  noEmote.style.animation = 'popIn 0.4s ease';
+
+  // update no button text and shrink it
+  noBtn.textContent = current.text;
+  const newNoSize = Math.max(6, 13 - noCount * 1.8);
+  noBtn.style.fontSize = newNoSize + 'px';
+  noBtn.style.padding = Math.max(4, 10 - noCount) + 'px ' + Math.max(8, 22 - noCount * 3) + 'px';
+  noBtn.style.opacity = Math.max(0.08, 0.25 - noCount * 0.04);
+
+  // grow yes button
+  yesSize = Math.min(32, 22 + noCount * 2.2);
+  yesPad = Math.min(32, 20 + noCount * 2.5);
+  yesBtn.style.fontSize = yesSize + 'px';
+  yesBtn.style.padding = yesPad + 'px';
+
+  noCount++;
+
+  // after last click, hide no button
+  if (noCount >= noEmotes.length) {
+    noBtn.style.display = 'none';
+  }
+}
+
+// ── YES BUTTON ──
+function sayYes() {
+  const screen = document.getElementById('yes-screen');
+  screen.classList.add('show');
+  launchHearts();
+}
+
+function launchHearts() {
+  const hearts = ['❤️','💖','💕','💗','💝','🌹','✨','🥰'];
+  for (let i = 0; i < 40; i++) {
+    const h = document.createElement('div');
+    h.className = 'fall-heart';
+    h.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+    h.style.left = Math.random() * 100 + 'vw';
+    h.style.fontSize = (14 + Math.random() * 22) + 'px';
+    h.style.animationDuration = (2.5 + Math.random() * 3.5) + 's';
+    h.style.animationDelay = Math.random() * 2 + 's';
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 6000);
+  }
+}
+</script>
+</body>
+</html>
